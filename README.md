@@ -19,7 +19,7 @@ Maximum working `-DN=15`. Better solution is welcomed.
 
 ## Explanation
 
-The original code widely uses char to store integer for no reason but to confuse readers. Char is 8 bit, unsigned char is 0~255 and signed char is -128~127, so they will easily overflow.
+The original code widely uses char to store integer for no reason but to confuse readers. Char is 8 bit, unsigned char is 0\~255 and signed char is -128\~127, so they will easily overflow.
 
 For example, in the C code below:
 
