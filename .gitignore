@@ -3,6 +3,7 @@
 *~
 *.dSYM
 *.o
+*.exe
 .DS_Store
 .*.swp
 arduino/serial_play/prog.h

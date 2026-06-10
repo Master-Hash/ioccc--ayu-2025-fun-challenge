@@ -1,3 +1,59 @@
+This repository contains Master Hash’s solution to fun challenge, in `prog.alt.c`.
+
+## Usage
+
+```bash
+make alt
+./prog.alt
+```
+
+## Tested Platform
+
+* Linux AArch64 (GCC 16 & Clang 22, -O3 & Ø)
+* Linux x86_64 (GCC 13 & Clang 20, -O3)
+* Windows Cygwin x86_64
+
+Sound is not tested.
+
+Maximum working `-DN=15`. Better solution is welcomed.
+
+## Explanation
+
+The original code widely uses char to store integer for no reason but to confuse readers. Char is 8 bit, unsigned char is 0~255 and signed char is -128~127, so they will easily overflow.
+
+For example, in the C code below:
+
+```c
+#define N 5 // Size of game board
+signed char r0, o = 5, r, c, f, Z;
+#define c(a, b) for (char a = 0; a < b; a++)
+void R(unsigned M)
+{
+  c(r, (Z = ~-N * N)) A[r] = 0;
+  r0 = (o = !(r = c[A], f = r--), c = ((Y = 1 + (Y - M) * 69069) / 2) % N, (Y + (Y & Z)) % N);
+}
+```
+
+When N is large, i and Z will be larger than 127 and become UB. We only need to change this to int, then fix everything leverages this.
+
+Another part:
+
+```c
+a((a((i >> 7) * a((*B = T && r * N - i + c) * -';' + 91) | Z <= i ? 61 : A[i][".*o"]), 0[B]["] "]))
+```
+
+Using lldb, you'll find i is the current position of the game board, and on the first row, i is a negative number. According to rules of 8 bits signed number, `i >> 7` means `i > 0 ? 0 : 1`. But when we expand i to int, `i >> 7` also becomes 1. We only need to replace it with `i > 0 ? 0 : 1`.
+
+To fix problems on different architecture, it's useful to replace `char` to explicit `unsigned char` or `signed char`. The former is default on ARM, and the latter is default on x86.
+
+My approach supports maximum N=15. When N=16, some unsigned char overflow and breaks it again. It's not so hard, please try it! I've learned much from my friend Ayu's code, and I'm busy with graduation processes, so I'll stop here.
+
+----
+
+Below is the original README.
+
+----
+
 Award: IMO award
 
 ## To build:
